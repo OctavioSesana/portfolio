@@ -1,40 +1,33 @@
-<nav class="navbar" [class.scrolled]="isScrolled">
-  <div class="nav-container">
+<header class="nav" [class.scrolled]="isScrolled || menuOpen">
+  <div class="container nav-inner">
 
-    <a class="nav-logo" href="#inicio">
-      <div class="logo-icon"><span>&lt;/&gt;</span></div>
-      <span class="logo-text">Octavio Sesana</span>
+    <a class="brand" href="#inicio" (click)="closeMenu()" aria-label="Octavio Sesana, ir al inicio">
+      <app-logo [size]="44" />
+      <span class="brand-name">OCTAVIO SESANA</span>
     </a>
 
-    <div class="nav-badge">
-      <span class="badge-dot"></span>
-      Disponible para proyectos freelance
-    </div>
+    <nav class="links" aria-label="Principal">
+      @for (link of links; track link.id) {
+        <a [href]="'#' + link.id" class="link" [class.active]="activeSection === link.id">{{ link.label }}</a>
+      }
+    </nav>
 
-    <div class="nav-links">
-      <a href="#inicio" class="nav-link" [class.active]="activeSection === 'inicio'">
-        <i class="fas fa-home"></i> Inicio
-      </a>
-      <a href="#about" class="nav-link" [class.active]="activeSection === 'about'">
-        <i class="fas fa-user"></i> Sobre Mí
-      </a>
-      <a href="#portfolio" class="nav-link" [class.active]="activeSection === 'portfolio'">
-        <i class="fas fa-briefcase"></i> Proyectos
-      </a>
-      <a href="#contact" class="nav-link nav-link-cta" [class.active]="activeSection === 'contact'">
-        <i class="fas fa-envelope"></i> Contacto
-      </a>
-    </div>
+    <a class="status" href="#contact">
+      <span class="dot"></span> Disponible para nuevos proyectos
+    </a>
 
-    <button class="hamburger" (click)="toggleMenu()" [class.open]="menuOpen">
-      <span></span><span></span><span></span>
+    <button class="burger" type="button" (click)="toggleMenu()" [class.open]="menuOpen"
+            [attr.aria-expanded]="menuOpen" aria-controls="mobile-menu" aria-label="Abrir menú">
+      <span></span><span></span>
     </button>
   </div>
 
-  <div class="mobile-menu" [class.open]="menuOpen">
-    <a href="#inicio" class="mobile-link" (click)="closeMenu()"><i class="fas fa-home"></i> Inicio</a>
-    <a href="#about" class="mobile-link" (click)="closeMenu()"><i class="fas fa-user"></i> Sobre Mí</a>
-    <a href="#portfolio" class="mobile-link" (click)="closeMenu()"><i class="fas fa-briefcase"></i> Proyectos</a>
-    <a href="#contact" class="mobile-link" (click)="closeMenu()"><i class="fas fa-envelope"></i> Contacto</a>
+  <div id="mobile-menu" class="mobile" [class.open]="menuOpen">
+    <div class="container">
+      @for (link of links; track link.id) {
+        <a [href]="'#' + link.id" class="mobile-link" [class.active]="activeSection === link.id" (click)="closeMenu()">{{ link.label }}</a>
+      }
+      <span class="status mobile-status"><span class="dot"></span> Disponible para nuevos proyectos</span>
+    </div>
   </div>
-</nav>
+</header>

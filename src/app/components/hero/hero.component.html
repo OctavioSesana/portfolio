@@ -1,42 +1,112 @@
-<section id="inicio" class="hero-section">
-  <div class="hero-bg-glow glow-1"></div>
-  <div class="hero-bg-glow glow-2"></div>
+<section id="inicio" class="home">
+  <div class="container bento">
 
-  <div class="hero-container">
-    <h1 class="hero-name">
-      <span class="name-line gradient-text">OCTAVIO</span>
-      <span class="name-line gradient-text-2">SESANA</span>
-    </h1>
+    <!-- Presentación -->
+    <article class="card intro">
+      <svg class="swoosh" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sw1" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#4c1d95" stop-opacity="0" />
+            <stop offset=".55" stop-color="#6d28d9" stop-opacity=".55" />
+            <stop offset="1" stop-color="#a78bfa" stop-opacity=".9" />
+          </linearGradient>
+          <linearGradient id="sw2" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#1e1b4b" stop-opacity="0" />
+            <stop offset="1" stop-color="#312e81" stop-opacity=".8" />
+          </linearGradient>
+        </defs>
+        <path d="M600 0 V400 H120 C330 360 380 90 600 0 Z" fill="url(#sw2)" />
+        <path d="M600 40 C430 120 440 330 230 400 H600 Z" fill="url(#sw1)" opacity=".8" />
+        <path d="M600 130 C500 200 520 340 420 400 H600 Z" fill="#a78bfa" opacity=".18" />
+        <path d="M600 0 C470 60 460 300 300 400" stroke="#a78bfa" stroke-opacity=".75" stroke-width="2" fill="none" />
+      </svg>
 
-    <p class="hero-role">Desarrollador Full Stack & Ing. en Sistemas</p>
-
-    <p class="hero-desc">
-      Transformando ideas en
-      <span class="highlight">experiencias digitales</span> modernas.
-      Apasionado por el código limpio y las
-      <span class="highlight">soluciones innovadoras</span>.
-    </p>
-
-    <div class="hero-actions">
-      <button (click)="scrollToProjects()" class="btn-primary">
-        Ver Proyectos &lt;/&gt;
-      </button>
-      <button (click)="contactMe()" class="btn-secondary">
-        Trabajemos Juntos
-      </button>
-    </div>
-
-    <div class="hero-socials">
-      <a href="https://github.com/OctavioSesana" target="_blank" class="social-btn" title="GitHub">
-        <i class="fab fa-github"></i>
-      </a>
-      <div class="scroll-indicator">
-        <span>SCROLL</span>
-        <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <p class="kicker">Full Stack Developer &amp; Systems Engineering</p>
+      <h1 class="name">OCTAVIO <span class="accent">SESANA</span></h1>
+      <p class="tagline">Building digital experiences <span class="accent">&amp;</span> software solutions.</p>
+      <p class="lead">
+        <strong>Estudiante avanzado</strong> de Ingeniería en Sistemas, apasionado por
+        la tecnología, el desarrollo y la innovación.
+      </p>
+      <div class="actions">
+        <a href="#portfolio" class="btn btn-primary">Ver proyectos <i class="fas fa-arrow-right"></i></a>
+        <a href="#contact" class="btn btn-link">Contactar <i class="fas fa-arrow-right"></i></a>
       </div>
-      <a href="https://www.linkedin.com/in/octavio-sesana-0a1918236/" target="_blank" class="social-btn" title="LinkedIn">
-        <i class="fab fa-linkedin"></i>
+    </article>
+
+    <!-- Monograma -->
+    <div class="card mark" aria-hidden="true">
+      <span class="ring"></span>
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <app-logo [size]="170" />
+    </div>
+
+    <!-- Stack -->
+    <article class="card stack">
+      <header>
+        <h2>Mi Stack Tecnológico</h2>
+        <i class="fas fa-code" aria-hidden="true"></i>
+      </header>
+      <ul>
+        @for (tech of stack; track tech.name) {
+          <li><i [class]="tech.icon" aria-hidden="true"></i>{{ tech.name }}</li>
+        }
+      </ul>
+    </article>
+
+    <!-- Proyecto destacado -->
+    <article class="card featured wave">
+      <div class="featured-body">
+        <span class="badge"><i class="fas fa-star"></i> Proyecto destacado</span>
+        <h2 class="featured-title">Finance<span class="accent">AI</span></h2>
+        <p>{{ featured.short }}</p>
+        <div class="chip-row">
+          @for (tag of featured.tags.slice(0, 4); track tag) { <app-tech [name]="tag" /> }
+        </div>
+        <a href="#financeai" class="more"><span class="icon-btn"><i class="fas fa-arrow-right"></i></span> Ver detalle <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="featured-media">
+        <img [src]="featured.image" alt="Pantallas de FinanceAI: inicio, gastos por categoría y chat" loading="eager">
+      </div>
+    </article>
+
+    <!-- Proyectos recientes -->
+    @for (p of recent; track p.slug; let i = $index) {
+      <a class="card mini card-hover" [class.mini-wide]="i === 0" [href]="'#' + p.slug">
+        <div class="mini-media">
+          <img [src]="p.image" [alt]="'Captura de ' + p.title" [style.object-position]="p.imagePosition || 'center top'" loading="lazy">
+        </div>
+        <div class="mini-body">
+          <div class="mini-head">
+            <h3>{{ p.title }}@if (p.subtitle) { <span>{{ p.subtitle }}</span> }</h3>
+            <span class="icon-btn"><i class="fas fa-arrow-right"></i></span>
+          </div>
+          <p>{{ p.short }}</p>
+          <div class="chip-row">
+            @for (tag of p.tags.slice(0, 3); track tag) { <app-tech [name]="tag" /> }
+          </div>
+        </div>
+      </a>
+    }
+
+    <!-- Experiencia + CTA -->
+    <div class="side">
+      <a class="card exp card-hover" href="#experiencia">
+        <span class="exp-label"><i class="fas fa-briefcase"></i> Experiencia</span>
+        <h3>Cargill</h3>
+        <p>Order Management,<br>Automation &amp; Data</p>
+        <i class="fas fa-wheat-awn exp-art" aria-hidden="true"></i>
+      </a>
+      <a class="card cta wave card-hover" href="#contact">
+        <i class="fas fa-envelope cta-icon"></i>
+        <div>
+          <h3>¿Trabajamos juntos?</h3>
+          <p>Hablemos sobre tu próximo proyecto.</p>
+        </div>
+        <span class="icon-btn"><i class="fas fa-arrow-right"></i></span>
       </a>
     </div>
+
   </div>
 </section>

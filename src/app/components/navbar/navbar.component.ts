@@ -1,10 +1,11 @@
 import { Component, HostListener, OnInit, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
+import { LogoComponent } from '../logo/logo.component';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [LogoComponent],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss'
 })
@@ -13,7 +14,13 @@ export class NavbarComponent implements OnInit {
   menuOpen = false;
   activeSection = 'inicio';
 
-  private sections = ['inicio', 'about', 'portfolio', 'contact'];
+  links = [
+    { id: 'inicio', label: 'Inicio' },
+    { id: 'about', label: 'Sobre mí' },
+    { id: 'portfolio', label: 'Proyectos' },
+    { id: 'contact', label: 'Contacto' },
+  ];
+
   private isBrowser: boolean;
 
   constructor(@Inject(PLATFORM_ID) platformId: Object) {
@@ -21,25 +28,24 @@ export class NavbarComponent implements OnInit {
   }
 
   ngOnInit() {
-    if (this.isBrowser) {
-      this.updateActiveSection();
-    }
+    if (this.isBrowser) this.updateActiveSection();
   }
 
   @HostListener('window:scroll')
   onScroll() {
     if (!this.isBrowser) return;
-    this.isScrolled = window.scrollY > 50;
+    this.isScrolled = window.scrollY > 12;
     this.updateActiveSection();
   }
 
   updateActiveSection() {
-    if (!this.isBrowser) return;
-    const offset = 120;
-    for (let i = this.sections.length - 1; i >= 0; i--) {
-      const el = document.getElementById(this.sections[i]);
+    const offset = 160;
+    const nearBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 4;
+    if (nearBottom) { this.activeSection = 'contact'; return; }
+    for (let i = this.links.length - 1; i >= 0; i--) {
+      const el = document.getElementById(this.links[i].id);
       if (el && window.scrollY >= el.offsetTop - offset) {
-        this.activeSection = this.sections[i];
+        this.activeSection = this.links[i].id;
         return;
       }
     }

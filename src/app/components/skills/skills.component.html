@@ -1,53 +1,81 @@
-<section id="about" class="about-section">
-  <div class="about-container">
+<section id="about" class="about">
+  <div class="container">
 
-    <!-- Header -->
-    <div class="section-header">
-      <span class="section-badge"><i class="fas fa-star"></i> Sobre Mí</span>
-      <h2 class="section-title">Creando Experiencias <span class="gradient-text">Digitales</span></h2>
-      <p class="section-desc">
-        Desarrollador Full Stack con pasión por transformar ideas complejas en
-        <span class="highlight">interfaces elegantes</span> y <span class="highlight">experiencias memorables</span>.
-      </p>
-    </div>
-
-    <!-- Stats -->
-    <div class="stats-grid">
-      <div class="stat-card" *ngFor="let stat of stats">
-        <span class="stat-number gradient-text">{{ stat.number }}</span>
-        <span class="stat-label">{{ stat.label }}</span>
-        <span class="stat-sub">{{ stat.sub }}</span>
+    <div class="section-head">
+      <div>
+        <p class="kicker">Sobre mí</p>
+        <h2 class="section-title">Creando experiencias <span>digitales</span></h2>
       </div>
+      <p>Desarrollador Full Stack con pasión por transformar ideas complejas en interfaces elegantes y experiencias memorables.</p>
     </div>
 
-    <!-- Skills cards -->
-    <div class="skills-grid">
-      <div class="skill-card" *ngFor="let skill of skills">
-        <div class="skill-header">
-          <div class="skill-icon" [style.background]="skill.iconBg">
-            <i class="fas" [ngClass]="skill.icon"></i>
+    <div class="grid">
+
+      <article class="card bio wave">
+        <span class="badge"><i class="fas fa-user"></i> Quién soy</span>
+        <p class="bio-lead">
+          Soy Octavio, estudiante avanzado de <strong>Ingeniería en Sistemas</strong> y desarrollador
+          full stack de {{ profile.location.split(',')[0] }}.
+        </p>
+        <p>
+          Me gusta construir productos completos: modelo los datos, armo la API y diseño la
+          interfaz que usa la gente. Trabajé en e-commerce, apps de finanzas personales,
+          plataformas en tiempo real y sistemas de gestión, tanto en la web como en mobile.
+        </p>
+        <p>
+          Hoy combino el desarrollo con la automatización y el trabajo con datos, y siempre
+          busco código limpio, buenas prácticas y soluciones que realmente resuelvan problemas.
+        </p>
+      </article>
+
+      <div class="stats">
+        @for (stat of stats; track stat.label) {
+          <div class="card stat">
+            <span class="stat-num">{{ stat.number }}</span>
+            <span class="stat-label">{{ stat.label }}</span>
+            <span class="stat-sub">{{ stat.sub }}</span>
           </div>
-          <div>
-            <h3>{{ skill.title }}</h3>
-            <div class="skill-divider" [style.background]="skill.dividerColor"></div>
+        }
+      </div>
+
+      <article class="card timeline" id="experiencia">
+        <h3 class="card-title"><i class="fas fa-route"></i> Recorrido</h3>
+        <ol>
+          @for (item of timeline; track item.title) {
+            <li>
+              <span class="t-icon"><i [class]="'fas ' + item.icon"></i></span>
+              <div>
+                <span class="t-tag">{{ item.tag }}</span>
+                <strong>{{ item.title }}</strong>
+                <span class="t-sub">{{ item.sub }}</span>
+              </div>
+            </li>
+          }
+        </ol>
+      </article>
+
+      @for (skill of skills; track skill.title; let i = $index) {
+        <article class="card skill card-hover" [class.wide]="i >= 3">
+          <span class="s-icon"><i [class]="'fas ' + skill.icon"></i></span>
+          <h3>{{ skill.title }}</h3>
+          <div class="chip-row">
+            @for (tag of skill.tags; track tag) { <span class="chip">{{ tag }}</span> }
           </div>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag" *ngFor="let tag of skill.tags">{{ tag }}</span>
-        </div>
-      </div>
-    </div>
+        </article>
+      }
 
-    <!-- Info personal -->
-    <div class="info-card">
-      <h3 class="info-title"><i class="fas fa-globe"></i> Información Personal</h3>
-      <div class="info-grid">
-        <div class="info-item" *ngFor="let info of personalInfo">
-          <span class="info-label">{{ info.label }}</span>
-          <span class="info-value"><span class="info-dot"></span>{{ info.value }}</span>
-        </div>
-      </div>
-    </div>
+      <article class="card info">
+        <h3 class="card-title"><i class="fas fa-id-card"></i> Información personal</h3>
+        <dl>
+          @for (info of personalInfo; track info.label) {
+            <div>
+              <dt>{{ info.label }}</dt>
+              <dd>{{ info.value }}</dd>
+            </div>
+          }
+        </dl>
+      </article>
 
+    </div>
   </div>
 </section>

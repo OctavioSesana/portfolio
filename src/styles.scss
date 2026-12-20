@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap');
+/* ─────────────────────────────────────────────
+   Portfolio Octavio Sesana — bento oscuro
+   Fondo casi negro, tarjetas con borde sutil y acento violeta
+   ───────────────────────────────────────────── */
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -7,107 +10,214 @@
 }
 
 :root {
-  --bg-primary: #080b14;
-  --bg-secondary: #0d1117;
-  --bg-card: #111827;
-  --bg-card-hover: #1a2233;
-  --border-color: rgba(255,255,255,0.07);
-  --border-glow: rgba(168, 85, 247, 0.3);
+  --bg: #0a0a10;
+  --card: #111119;
+  --card-2: #16161f;
+  --chip: #1b1b26;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
 
-  --magenta: #e040fb;
-  --purple: #a855f7;
-  --cyan: #22d3ee;
-  --pink: #f472b6;
+  --text: #f4f4f7;
+  --text-2: #c9c9d4;
+  --muted: #8b8b9c;
 
-  --gradient-text: linear-gradient(135deg, #e040fb 0%, #a855f7 40%, #22d3ee 100%);
-  --gradient-btn: linear-gradient(135deg, #c026d3 0%, #7c3aed 100%);
-  --gradient-glow: linear-gradient(135deg, rgba(224,64,251,0.15) 0%, rgba(34,211,238,0.1) 100%);
+  --violet: #8b5cf6;
+  --violet-2: #a78bfa;
+  --violet-deep: #4c1d95;
+  --green: #22c55e;
 
-  --text-primary: #f9fafb;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
+  --font-display: 'Sora', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --font-display: 'Syne', sans-serif;
-  --font-body: 'Space Grotesk', sans-serif;
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --container: 1320px;
+  --gutter: clamp(16px, 3vw, 32px);
+  --gap: 16px;
+  --radius: 22px;
+  --radius-sm: 12px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
-a { text-decoration: none; color: inherit; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+::selection { background: var(--violet); color: #fff; }
+:focus-visible { outline: 2px solid var(--violet-2); outline-offset: 3px; border-radius: 6px; }
 
-.section-badge {
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ── Tarjeta base del bento ── */
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+a.card, .card-hover {
+  transition: border-color 0.3s ease, transform 0.3s var(--ease);
+  &:hover { border-color: rgba(139, 92, 246, 0.45); transform: translateY(-2px); }
+}
+
+/* Onda violeta decorativa (fondo de tarjetas destacadas) */
+.wave::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgba(139, 92, 246, 0.35), transparent 60%),
+    radial-gradient(40% 80% at 85% 100%, rgba(76, 29, 149, 0.55), transparent 70%);
+}
+
+/* ── Tipografía ── */
+.kicker {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 28px;
+
+  p { max-width: 52ch; color: var(--muted); }
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-top: 10px;
+
+  span { color: var(--violet-2); }
+}
+
+.accent { color: var(--violet-2); }
+
+/* ── Chips ── */
+.chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: rgba(168, 85, 247, 0.12);
-  border: 1px solid rgba(168, 85, 247, 0.25);
-  color: var(--purple);
-  padding: 6px 16px;
+  gap: 7px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  color: var(--text-2);
+  background: var(--chip);
+  border: 1px solid var(--border);
   border-radius: 100px;
-  font-size: 0.8rem;
+  white-space: nowrap;
+
+  i { font-size: 1rem; }
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
   font-weight: 500;
-  letter-spacing: 0.05em;
-  margin-bottom: 1.5rem;
+  color: var(--text);
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 100px;
+
+  i { color: var(--violet-2); }
 }
 
-.gradient-text {
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* ── Botones ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-radius: 100px;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+
+  i { font-size: 0.85em; transition: transform 0.25s var(--ease); }
+  &:hover i { transform: translateX(3px); }
 }
 
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: var(--bg-primary); }
-::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 10px; }
+.btn-primary {
+  background: var(--violet);
+  color: #fff;
+  &:hover { background: #7c4ef0; }
+}
 
-/* ── Custom Cursor ── */
-* { cursor: none !important; }
+.btn-ghost {
+  border: 1px solid var(--border-strong);
+  &:hover { border-color: var(--violet-2); }
+}
 
-.cursor-dot {
-  position: fixed;
-  top: 0; left: 0;
-  width: 8px; height: 8px;
-  background: #e040fb;
+.btn-link {
+  padding: 12px 4px;
+  &:hover { color: var(--violet-2); }
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
   border-radius: 50%;
-  pointer-events: none;
-  z-index: 99999;
-  transform: translate(-50%, -50%);
-  transition: width 0.15s, height 0.15s, background 0.15s;
+  border: 1px solid var(--border-strong);
+  font-size: 0.85rem;
+  transition: background 0.25s ease, border-color 0.25s ease;
+
+  &:hover, .card:hover & { background: var(--violet); border-color: var(--violet); }
 }
 
-.cursor-ring {
-  position: fixed;
-  top: 0; left: 0;
-  width: 36px; height: 36px;
-  border: 1.5px solid rgba(168, 85, 247, 0.6);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99998;
-  transform: translate(-50%, -50%);
-  transition: width 0.2s, height 0.2s, border-color 0.2s, opacity 0.2s;
-}
+/* Íconos de devicon en blanco/violeta cuando no tienen color */
+.dev-mono { color: var(--text-2); }
 
-/* Estado hover sobre links/botones */
-.cursor-dot.hovered {
-  width: 12px; height: 12px;
-  background: #22d3ee;
-}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #2a2a38; border-radius: 8px; }
 
-.cursor-ring.hovered {
-  width: 52px; height: 52px;
-  border-color: rgba(34, 211, 238, 0.5);
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+.tg { color: #2aabee; }
+.icon-btn i { transform: rotate(-45deg); }
+.devicon-mysql-plain.colored { color: #4e9ccf !important; }
